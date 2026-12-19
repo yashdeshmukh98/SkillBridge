@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkillBridge</title>
+</head>
+<body>
+
+    <h1>Welcome to SkillBridge</h1>
+
+    <p>AI-Based Skill Gap Analysis and Career Recommendation Platform</p>
+
+    <h2>Discover Your Career Path</h2>
+
+    <p>Identify your skills, find skill gaps and explore career opportunities.</p>
+
+    {% if user.is_authenticated %}
+
+        <p>Logged in as {{ user.username }}</p>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    {% else %}
+
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Sign Up</a>
+
+    {% endif %}
+
+</body>
+</html>

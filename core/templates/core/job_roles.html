@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Job Roles</title>
+</head>
+<body>
+
+    <h1>Explore Career Opportunities</h1>
+
+    {% for role in roles %}
+
+        <h2>{{ role.title }}</h2>
+
+        <p>{{ role.description }}</p>
+
+        <h3>Required Skills</h3>
+
+        {% for item in role.roleskill_set.all %}
+
+            <p>
+                Skill: {{ item.skill.name }} <br>
+                Required Level: {{ item.required_level }} <br>
+                Importance: {{ item.importance }}
+            </p>
+
+        {% empty %}
+
+            <p>No skills added for this role.</p>
+
+        {% endfor %}
+
+        <hr>
+
+    {% empty %}
+
+        <p>No job roles available.</p>
+
+    {% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - SkillBridge</title>
+</head>
+<body>
+
+    <h1>Login to SkillBridge</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account?
+        <a href="{% url 'register' %}">Sign Up</a>
+    </p>
+
+</body>
+</html>

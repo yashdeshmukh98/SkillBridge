@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Management</title>
+</head>
+<body>
+
+    <h1>Manage Your Skills</h1>
+
+    <h2>Add or Update Skill</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Skill:</label>
+
+        <select name="skill" required>
+            {% for skill in all_skills %}
+                <option value="{{ skill.id }}">
+                    {{ skill.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Proficiency:</label>
+
+        <select name="proficiency" required>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Save Skill</button>
+    </form>
+
+    <hr>
+
+    <h2>Your Skills</h2>
+    
+    {% for item in user_skills %}
+
+        <h3>{{ item.skill.name }}</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="hidden" name="skill" value="{{ item.skill.id }}">
+
+            <select name="proficiency">
+                <option value="Beginner"
+                    {% if item.proficiency == "Beginner" %}selected{% endif %}>
+                    Beginner
+                </option>
+
+                <option value="Intermediate"
+                    {% if item.proficiency == "Intermediate" %}selected{% endif %}>
+                    Intermediate
+                </option>
+
+                <option value="Advanced"
+                    {% if item.proficiency == "Advanced" %}selected{% endif %}>
+                    Advanced
+                </option>
+            </select>
+
+            <button type="submit">Update Proficiency</button>
+        </form>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="skill_id" value="{{ item.id }}">
+            <button type="submit">Delete Skill</button>
+        </form>
+
+        <hr>
+
+    {% empty %}
+
+        <p>You have not added any skills yet.</p>
+
+    {% endfor %}
+
+    
+    
+
+
+
+</body>
+</html>

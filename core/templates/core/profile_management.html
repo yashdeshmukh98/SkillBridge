@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+</head>
+<body>
+
+    <h1>My Profile</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Education:</label>
+        <input type="text" name="education"
+               value="{{ profile.education }}" required>
+
+        <br><br>
+
+        <label>College:</label>
+        <input type="text" name="college"
+               value="{{ profile.college }}" required>
+
+        <br><br>
+
+        <label>Experience:</label>
+        <input type="text" name="experience"
+               value="{{ profile.experience }}" required>
+
+        <br><br>
+
+        <label>Graduation Year:</label>
+        <input type="number" name="graduation_year"
+               value="{{ profile.graduation_year }}" required>
+
+        <br><br>
+
+        <button type="submit">Save Profile</button>
+    </form>
+
+    <hr>
+
+    <h2>Profile Details</h2>
+
+    <p>Education: {{ profile.education }}</p>
+    <p>College: {{ profile.college }}</p>
+    <p>Experience: {{ profile.experience }}</p>
+    <p>Graduation Year: {{ profile.graduation_year }}</p>
+
+</body>
+</html>
